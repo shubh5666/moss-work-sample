@@ -1,0 +1,64 @@
+
+{
+  "task": "Moss Inference API",
+  "sdk": "@moss-js/moss",
+  "sdk_version": "1.26.0",
+  "tests": [
+    {
+      "test": 1,
+      "name": "Basic inference",
+      "status": "completed",
+      "model": "moss/fastlane-1",
+      "request_id": "4ab3fecbac9244dc8fcf18caf70916f0",
+      "latency_ms": 2079,
+      "usage": {
+        "input_tokens": 195,
+        "output_tokens": 75,
+        "total_tokens": 270
+      },
+      "result": "Correct JSON response for removing duplicates while preserving order."
+    },
+    {
+      "test": 2,
+      "name": "Structured JSON output",
+      "status": "completed",
+      "model": "moss/fastlane-1",
+      "request_id": "a0c08b8d6f684df5a99c0c8a3dd0d3e8",
+      "latency_ms": 1171,
+      "usage": {
+        "input_tokens": 127,
+        "output_tokens": 40,
+        "total_tokens": 167
+      },
+      "result": "Returned a JSON object containing name, skills, and experience_years."
+    },
+    {
+      "test": 3,
+      "name": "Invalid model error handling",
+      "status": "exception_thrown",
+      "error_name": "InferenceError",
+      "error_type": "invalid_request_error",
+      "error_code": "INVALID_ARGUMENT",
+      "request_id": "64f6869233184842a4bdd1ed377265fb",
+      "latency_ms": 1024,
+      "result": "Unknown model was rejected with a descriptive error."
+    },
+    {
+      "test": 4,
+      "name": "Streaming response",
+      "status": "completed",
+      "model": "moss/fastlane-1",
+      "request_id": "dc0a090d91294b43ba2f083dda8e2c61",
+      "first_chunk_ms": 500,
+      "total_latency_ms": 1325,
+      "chunk_count": 50,
+      "usage": {
+        "input_tokens": 101,
+        "output_tokens": 103,
+        "total_tokens": 204
+      },
+      "result": "Received streamed text and final response metadata."
+    }
+  ],
+  "note": "Captured summaries of actual test runs. Latency values are individual observations, not benchmark averages."
+}

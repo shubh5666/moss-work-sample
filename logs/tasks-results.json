@@ -1,0 +1,58 @@
+
+{
+  "task": "Moss Tasks API",
+  "model": "Moss Balanced",
+  "experiments": [
+    {
+      "experiment": 1,
+      "name": "Insufficient instructions",
+      "task_id": "task_469d7bf1f67b4cab97fd3e76214efe24",
+      "status": "succeeded",
+      "execution_time_seconds": 10,
+      "spend_usd": 0.033,
+      "steps": 1,
+      "tokens": 16230,
+      "observation": "The agent requested a meaningful task because the submitted instructions were insufficient."
+    },
+    {
+      "experiment": 2,
+      "name": "Node.js website research",
+      "task_id": "task_79db0572935e4783a9afdeaba25c940d",
+      "status": "succeeded",
+      "execution_time_seconds": 37,
+      "spend_usd": 0.067,
+      "steps": 5,
+      "tokens": 71997,
+      "observation": "Navigated to the official Node.js website and returned the LTS version, purpose, two features and source URL.",
+      "result": {
+        "latest_lts": "v26.13.1",
+        "purpose": "JavaScript runtime environment",
+        "features": ["Open-source", "Cross-platform"],
+        "source": "https://nodejs.org/en"
+      }
+    },
+    {
+      "experiment": 3,
+      "name": "Multi-step browser interaction",
+      "task_id": "task_bf408c7b8a1243e3b92140493ed72e8f",
+      "status": "succeeded",
+      "execution_time_seconds": 29,
+      "spend_usd": 0.061,
+      "steps": 5,
+      "tokens": 66625,
+      "observation": "Added two elements, verified two Delete buttons, deleted one and verified one remained."
+    },
+    {
+      "experiment": 4,
+      "name": "Invalid domain navigation",
+      "task_id": "task_7db6ad2663f14f1cca05acdba00f92073",
+      "status": "succeeded",
+      "execution_time_seconds": 27,
+      "spend_usd": 0.059,
+      "steps": 3,
+      "tokens": 47285,
+      "observation": "Navigation failed with ERR_SOCKS_CONNECTION_FAILED. The agent reported the failure without inventing an underlying cause."
+    }
+  ],
+  "note": "These are summaries of observed task runs, not raw API logs. Succeeded indicates task execution status, not necessarily achievement of the requested goal."
+}
