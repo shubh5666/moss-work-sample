@@ -1,43 +1,23 @@
 
 # Moss Work-Sample Evaluation
 
-I explored the Moss portal and tested its Inference API and Tasks functionality. Overall, I found Moss easy to get started with, and I was able to test both API requests and browser automation using practical examples.
+I explored the Moss Portal, tested the Inference API using the Node.js SDK, and tried browser automation through the Tasks dashboard.
 
-### What I liked
-- The portal is easy to navigate, and the Playground makes it simple to try different models and prompts.
+## What I Liked
+- The portal is easy to navigate, and the Playground makes testing prompts and models simple.
+- The Node.js SDK made it straightforward to test text generation, structured JSON, error handling, and streaming.
+- API responses include useful details such as request IDs, status, and token usage.
+- The Tasks feature allows browser automation using simple English instructions.
+- The website research and browser interaction tests worked as expected.
 
-- The Inference API was straightforward to use through the Node.js SDK. Normal text responses, structured JSON responses and streaming worked as expected.
+## What Could Be Improved
+- Some Markdown content appeared as plain text.
+- Search results were not always directly relevant to my queries.
+- The SDK documentation could include more practical examples, especially for streaming and error handling.
+- Tasks could show "Succeeded" even when the requested goal was not achieved.
+- It was unclear whether changes to task time and spending limits had been applied.
+- Browser recordings could provide clearer evidence of completed actions.
 
-- The API provides useful details such as request IDs, response status and token usage.
+## Overall Experience
 
-- The Tasks feature allows users to give instructions in normal English without writing browser automation code.
-
-- Moss successfully completed my Node.js website research and browser interaction tests.
-
-### What I didn't like
-
-- Some Markdown formatting symbols appeared as plain text in the portal.
-
-- Retrieval results were not always directly relevant to the query.
-
-- The Inference API documentation could include more practical examples for streaming and error handling.
-
-- In the Tasks section, an execution could show as "Succeeded" even when the actual goal was not achieved.
-
-- It was not clear whether the time and spending limit changes had been applied.
-
-
-### What I think could be improved
-
-- Improve Markdown rendering and make retrieval relevance more consistent.
-
-- Add more practical Node.js SDK examples, especially for streaming and error handling.
-
-- Clearly distinguish between successful task execution and successful completion of the user's goal.
-
-- Show applied task limits clearly and provide better evidence of each browser action.
-
-
-### Overall experience
-
-My overall experience with Moss was good. I was able to explore the portal, run four Inference API tests and try four browser automation tasks. The basic functionality worked well in my tests. I think clearer documentation, better task status reporting and improvements to retrieval would make the platform more useful.
+My experience with Moss was positive. I tested four Inference API scenarios and performed four experiments through the Tasks dashboard. The core features worked well in the scenarios I tested. Clearer documentation, more relevant search results, and better task reporting would further improve the developer experience.

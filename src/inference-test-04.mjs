@@ -2,11 +2,16 @@
 
 import { MossInference } from "@moss-js/moss";
 import { performance } from "node:perf_hooks";
+import assert from "node:assert/strict";
 
-const client = new MossInference(
-  process.env.MOSS_PROJECT_ID,
-  process.env.MOSS_PROJECT_KEY
-);
+const projectId = process.env.MOSS_PROJECT_ID;
+const projectKey = process.env.MOSS_PROJECT_KEY;
+
+if (!projectId || !projectKey) {
+  throw new Error("Missing Moss project credentials in .env");
+}
+
+const client = new MossInference(projectId, projectKey);
 
 const start = performance.now();
 let firstChunkMs = null;
@@ -34,16 +39,29 @@ try {
   }
 
   const response = await stream.finalResponse();
+  const totalLatencyMs = Math.round(performance.now() - start);
+
+  assert.ok(response, "Final response is missing");
+  assert.ok(output.trim().length > 0, "Streaming output is empty");
+  assert.ok(chunkCount > 0, "No text chunks were received");
+
+  const bulletPoints = output.match(/^\s*(?:[-*•]|\d+[.)])\s+.+$/gm) ?? [];
+
+  assert.equal(
+    bulletPoints.length,
+    3,
+    `Expected 3 bullet points, received ${bulletPoints.length}`
+  );
 
   console.log(JSON.stringify({
     test: "inference-test-04",
-    outcome: "stream_completed",
+    outcome: "passed",
     status: response.status,
     model: response.model,
     responseId: response.id,
     requestId: stream.requestId ?? response.requestId ?? null,
     firstChunkMs,
-    totalLatencyMs: Math.round(performance.now() - start),
+    totalLatencyMs,
     chunkCount,
     usage: response.usage,
     output,
