@@ -1,0 +1,276 @@
+{
+  "classification": "REAL TESTED",
+  "suite": "Moss Inference API — credit-conscious work-sample checks",
+  "documentation": {
+    "reviewed": [
+      "https://docs.moss.dev/docs/api-reference/v1/inference/models",
+      "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+      "https://docs.moss.dev/docs/inference/pricing",
+      "https://docs.moss.dev/docs/inference/errors-and-limits"
+    ],
+    "baseUrl": "https://inference.moss.dev/v1"
+  },
+  "safeguards": {
+    "paidRequestLimit": 1,
+    "outputTokenCap": 64,
+    "responseCache": "off",
+    "projectSystemPrompt": "off",
+    "indexes": "not supplied (retrieval disabled)"
+  },
+  "tests": [
+    {
+      "label": "Authenticated model-list preflight",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/models",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "e40504dc71c94e5695312692470c5868"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "id": "moss/fastlane-1",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6-luna",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6.1-terra",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6.1-sol",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6-astra",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-haiku-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-sonnet-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-opus-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-fable-5.1",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-3.8-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-3.5-flash-lite",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-4-argon",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "z-ai/glm-5.3",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "moonshotai/kimi-k3",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "deepseek/deepseek-v4.1-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "qwen/qwen3.8-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "deepseek/deepseek-v4.1-flash-1017",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "z-ai/glm-5.3-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "minimax/minimax-m3.1-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            }
+          ]
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T06:54:31.154Z",
+        "elapsedMs": 826.05
+      },
+      "expected": "200 with an OpenAI-compatible list of available models.",
+      "result": "passed"
+    },
+    {
+      "label": "Minimal paid chat completion",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/chat/completions",
+        "headers": {
+          "Authorization": "[redacted]",
+          "Content-Type": "application/json",
+          "X-Moss-Cache": "off",
+          "X-Moss-System-Prompt": "off"
+        },
+        "body": {
+          "model": "moss/fastlane-1",
+          "stream": false,
+          "max_tokens": "[redacted]",
+          "temperature": 0,
+          "messages": [
+            {
+              "role": "user",
+              "content": "In exactly three short bullet points, explain why API input validation matters."
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "9f735e25fdce4a47828a7818510544dd"
+        },
+        "body": {
+          "id": "chatcmpl-3605cdec-50ba-488c-b1a0-af5ec36e444d",
+          "object": "chat.completion",
+          "created": 1796108183,
+          "model": "moss/fastlane-1",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "*   **Security**: It prevents malicious attacks like SQL injection and cross-site scripting by ensuring all incoming data is safe and expected.\n*   **Data Integrity**: It guarantees that the database only receives correctly formatted and valid information, preventing corruption or inconsistent records.\n*   **Reliability**: It reduces unexpected errors and"
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": "[redacted]",
+            "completion_tokens": "[redacted]",
+            "total_tokens": "[redacted]",
+            "prompt_tokens_details": "[redacted]",
+            "completion_tokens_details": "[redacted]"
+          }
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T06:54:31.985Z",
+        "elapsedMs": 1782.58
+      },
+      "expected": "200 with a non-streaming completion and usage metadata.",
+      "result": "passed"
+    },
+    {
+      "label": "Input validation negative case",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/chat/completions",
+        "headers": {
+          "Authorization": "[redacted]",
+          "Content-Type": "application/json",
+          "X-Moss-Cache": "off",
+          "X-Moss-System-Prompt": "off"
+        },
+        "body": {
+          "model": "moss/fastlane-1",
+          "stream": false,
+          "max_tokens": "[redacted]",
+          "temperature": 0,
+          "messages": [
+            {
+              "role": "user",
+              "content": "In exactly three short bullet points, explain why API input validation matters."
+            }
+          ],
+          "tools": {}
+        }
+      },
+      "response": {
+        "status": 400,
+        "statusText": "Bad Request",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "af12a7750d1c4a818117ef13575673ac"
+        },
+        "body": {
+          "error": {
+            "message": "tools must be a list",
+            "type": "invalid_request_error",
+            "code": "invalid_request_error",
+            "request_id": "af12a7750d1c4a818117ef13575673ac"
+          }
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T06:54:33.768Z",
+        "elapsedMs": 314.51
+      },
+      "expected": "400 because tools must be an array of objects, not an object.",
+      "result": "passed"
+    }
+  ]
+}

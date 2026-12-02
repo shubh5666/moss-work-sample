@@ -1,0 +1,1195 @@
+{
+  "classification": "REAL TESTED",
+  "suite": "Moss Tasks API — constrained browser lifecycle test",
+  "documentation": {
+    "reviewed": [
+      "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+      "https://docs.moss.dev/docs/inference/tasks",
+      "https://docs.moss.dev/docs/inference/pricing"
+    ],
+    "baseUrl": "https://inference.moss.dev/v1"
+  },
+  "safeguards": {
+    "taskCount": 1,
+    "allowedStartUrl": "https://example.com/",
+    "maxRuntimeSeconds": 60,
+    "maxCostUsd": 0.05,
+    "pollIntervalMs": 2000,
+    "activeTaskCancellation": "not performed; cancellation is called only after a terminal state"
+  },
+  "tests": [
+    {
+      "label": "Create constrained browser task",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/tasks",
+        "headers": {
+          "Authorization": "[redacted]",
+          "Content-Type": "application/json",
+          "Idempotency-Key": "[redacted]"
+        },
+        "body": {
+          "goal": "Read the H1 on the page and return it in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://example.com/"
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "heading"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_runtime_seconds": 60,
+            "max_cost_usd": 0.05
+          }
+        }
+      },
+      "response": {
+        "status": 202,
+        "statusText": "Accepted",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "3064af6fd4254d7ca97f4d2dea09ab74"
+        },
+        "body": {
+          "id": "task_13f9204334284bec9d32d06a3135b216",
+          "object": "task",
+          "status": "queued",
+          "title": null,
+          "goal": "Read the H1 on the page and return it in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://example.com/"
+          },
+          "output_schema": {
+            "type": "object",
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_cost_usd": 0.05,
+            "max_runtime_seconds": 60
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "metadata": null,
+          "byok": false,
+          "result": null,
+          "verification": null,
+          "usage": null,
+          "error": null,
+          "trace_available": false,
+          "video_available": false,
+          "video_state": null,
+          "live_url": null,
+          "cancel_requested": false,
+          "created_at": "2026-12-01T12:13:19.312039+00:00",
+          "started_at": null,
+          "finished_at": null,
+          "files_expire_at": null,
+          "zero_data_retention": false,
+          "content_expires_at": null,
+          "content_deleted_at": null,
+          "webhook": null,
+          "script": null
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:11:27.206Z",
+        "elapsedMs": 1804.26
+      },
+      "expected": "202 with a queued task object and task ID.",
+      "result": "passed"
+    },
+    {
+      "label": "Task lifecycle polling",
+      "expected": "The task reaches a terminal state within the configured maximum runtime plus polling overhead.",
+      "observedStatus": "completed",
+      "terminal": true,
+      "finalTask": {
+        "id": "task_13f9204334284bec9d32d06a3135b216",
+        "object": "task",
+        "status": "completed",
+        "title": "Extract H1 Heading",
+        "goal": "Read the H1 on the page and return it in the heading field.",
+        "environment": {
+          "type": "browser",
+          "start_url": "https://example.com/"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "heading"
+          ],
+          "properties": {
+            "heading": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "limits": {
+          "max_cost_usd": 0.05,
+          "max_runtime_seconds": 60
+        },
+        "model": "moss-fast",
+        "effort": "low",
+        "metadata": null,
+        "byok": false,
+        "result": {
+          "output": {
+            "heading": ""
+          },
+          "output_text": "{\"heading\":\"\"}"
+        },
+        "verification": {
+          "method": "output_schema",
+          "passed": true
+        },
+        "usage": {
+          "cost": {
+            "model_usd": 0.005476,
+            "total_usd": 0.005809,
+            "browser_usd": 0.0003333333333333333,
+            "traffic_usd": null
+          },
+          "steps": 3,
+          "cost_usd": 0.005476,
+          "model_calls": 4,
+          "input_tokens": 29508,
+          "output_tokens": 794,
+          "browser_minutes": 0.36,
+          "browser_seconds": 22,
+          "browser_traffic_mb": null,
+          "cached_input_tokens": 18117
+        },
+        "error": null,
+        "trace_available": true,
+        "video_available": true,
+        "video_state": "ready",
+        "live_url": null,
+        "cancel_requested": false,
+        "created_at": "2026-12-01T12:13:19.312039+00:00",
+        "started_at": "2026-12-01T12:13:19.333505+00:00",
+        "finished_at": "2026-12-01T12:13:41.855289+00:00",
+        "files_expire_at": "2026-12-08T12:13:41.855289+00:00",
+        "zero_data_retention": false,
+        "content_expires_at": null,
+        "content_deleted_at": null,
+        "webhook": null,
+        "script": null
+      },
+      "polls": [
+        {
+          "label": "Poll task status (1)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "cf39736bcca44021b28851d294407d94"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:31.031Z",
+            "elapsedMs": 742.41
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (2)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "0c8c768a0f784b51b4dc0c0424421fe4"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:33.776Z",
+            "elapsedMs": 1275.19
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (3)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "f562ddf2eb004710b12e7f3a06103d1c"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:37.060Z",
+            "elapsedMs": 353.24
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (4)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "a45df2178caf48d98c734c01edc4ac91"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:39.421Z",
+            "elapsedMs": 1531.56
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (5)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "d40d867c746d44b5ac12fb330a5ba28a"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:42.962Z",
+            "elapsedMs": 349.14
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (6)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "e6445236dead48c68f0e89f93777986c"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.05,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:45.317Z",
+            "elapsedMs": 1301.1
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (7)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "a94e5b3ba23e468598f04ce36e778029"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0.004598,
+                  "total_usd": 0.004598,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 2,
+                "cost_usd": 0.004598,
+                "model_calls": 3,
+                "input_tokens": 11753,
+                "output_tokens": 550,
+                "browser_minutes": 0.31,
+                "browser_seconds": 19,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 4123
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:48.623Z",
+            "elapsedMs": 347.76
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (8)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "7f0725f03ca94484b72afe8125a3dbe5"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0.004598,
+                  "total_usd": 0.004598,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 2,
+                "cost_usd": 0.004598,
+                "model_calls": 3,
+                "input_tokens": 11753,
+                "output_tokens": 550,
+                "browser_minutes": 0.31,
+                "browser_seconds": 19,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 4123
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:50.979Z",
+            "elapsedMs": 351.73
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (9)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "bfaf9c76095a469887062ec0a3d9190d"
+            },
+            "body": {
+              "id": "task_13f9204334284bec9d32d06a3135b216",
+              "object": "task",
+              "status": "completed",
+              "title": "Extract H1 Heading",
+              "goal": "Read the H1 on the page and return it in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://example.com/"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": {
+                "output": {
+                  "heading": ""
+                },
+                "output_text": "{\"heading\":\"\"}"
+              },
+              "verification": {
+                "method": "output_schema",
+                "passed": true
+              },
+              "usage": {
+                "cost": {
+                  "model_usd": 0.005476,
+                  "total_usd": 0.005809,
+                  "browser_usd": 0.0003333333333333333,
+                  "traffic_usd": null
+                },
+                "steps": 3,
+                "cost_usd": 0.005476,
+                "model_calls": 4,
+                "input_tokens": 29508,
+                "output_tokens": 794,
+                "browser_minutes": 0.36,
+                "browser_seconds": 22,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 18117
+              },
+              "error": null,
+              "trace_available": true,
+              "video_available": true,
+              "video_state": "ready",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:13:19.312039+00:00",
+              "started_at": "2026-12-01T12:13:19.333505+00:00",
+              "finished_at": "2026-12-01T12:13:41.855289+00:00",
+              "files_expire_at": "2026-12-08T12:13:41.855289+00:00",
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:11:53.338Z",
+            "elapsedMs": 385.76
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "label": "List terminal task files",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216/files",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "dc9513706c654c3987238dd6e1f1c082"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "path": "screenshots/agent/ses_dce79ded4ffesjml0ijItnsqWa-1796127215150-000.png",
+              "bytes": 290288
+            },
+            {
+              "path": "screenshots/runner/00001-step-2.png",
+              "bytes": 290288
+            },
+            {
+              "path": "screenshots/runner/00002-step-4.png",
+              "bytes": 290288
+            }
+          ]
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:11:53.724Z",
+        "elapsedMs": 1356.31
+      },
+      "expected": "200 with the task file listing after terminal state.",
+      "result": "passed"
+    },
+    {
+      "label": "Cancel after terminal state",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b216/cancel",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "60dbf26cbaa045bdbe3c87dc36942100"
+        },
+        "body": {
+          "id": "task_13f9204334284bec9d32d06a3135b216",
+          "object": "task",
+          "status": "completed",
+          "title": "Extract H1 Heading",
+          "goal": "Read the H1 on the page and return it in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://example.com/"
+          },
+          "output_schema": {
+            "type": "object",
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_cost_usd": 0.05,
+            "max_runtime_seconds": 60
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "metadata": null,
+          "byok": false,
+          "result": {
+            "output": {
+              "heading": ""
+            },
+            "output_text": "{\"heading\":\"\"}"
+          },
+          "verification": {
+            "method": "output_schema",
+            "passed": true
+          },
+          "usage": {
+            "cost": {
+              "model_usd": 0.005476,
+              "total_usd": 0.005809,
+              "browser_usd": 0.0003333333333333333,
+              "traffic_usd": null
+            },
+            "steps": 3,
+            "cost_usd": 0.005476,
+            "model_calls": 4,
+            "input_tokens": 29508,
+            "output_tokens": 794,
+            "browser_minutes": 0.36,
+            "browser_seconds": 22,
+            "browser_traffic_mb": null,
+            "cached_input_tokens": 18117
+          },
+          "error": null,
+          "trace_available": true,
+          "video_available": true,
+          "video_state": "ready",
+          "live_url": null,
+          "cancel_requested": false,
+          "created_at": "2026-12-01T12:13:19.312039+00:00",
+          "started_at": "2026-12-01T12:13:19.333505+00:00",
+          "finished_at": "2026-12-01T12:13:41.855289+00:00",
+          "files_expire_at": "2026-12-08T12:13:41.855289+00:00",
+          "zero_data_retention": false,
+          "content_expires_at": null,
+          "content_deleted_at": null,
+          "webhook": null,
+          "script": null
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:11:55.080Z",
+        "elapsedMs": 448.42
+      },
+      "expected": "The documented terminal task remains unchanged; no active task is cancelled by this test.",
+      "result": "passed"
+    },
+    {
+      "label": "Nonexistent-task negative case",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/tasks/task_13f9204334284bec9d32d06a3135b210",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "5b2a5fb8b3994dba83467baecf3d2ee4"
+        },
+        "body": {
+          "error": {
+            "message": "No task with this id in this project",
+            "type": "not_found_error",
+            "code": "not_found_error",
+            "request_id": "5b2a5fb8b3994dba83467baecf3d2ee4"
+          }
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:11:55.529Z",
+        "elapsedMs": 1228.97
+      },
+      "expected": "404 not_found_error for a plausible but nonexistent task ID.",
+      "result": "passed"
+    }
+  ]
+}

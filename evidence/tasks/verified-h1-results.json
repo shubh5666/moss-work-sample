@@ -1,0 +1,924 @@
+{
+  "classification": "REAL TESTED",
+  "suite": "Moss Tasks API — constrained browser lifecycle test",
+  "documentation": {
+    "reviewed": [
+      "https://docs.moss.dev/docs/api-reference/v1/inference/tasks",
+      "https://docs.moss.dev/docs/inference/tasks",
+      "https://docs.moss.dev/docs/inference/pricing"
+    ],
+    "baseUrl": "https://inference.moss.dev/v1"
+  },
+  "safeguards": {
+    "taskCount": 1,
+    "allowedStartUrl": "https://httpbin.org/html",
+    "expectedHeading": "Herman Melville - Moby-Dick",
+    "maxRuntimeSeconds": 60,
+    "maxCostUsd": 0.05,
+    "pollIntervalMs": 2000,
+    "activeTaskCancellation": "not performed; cancellation is called only after a terminal state"
+  },
+  "tests": [
+    {
+      "label": "Create constrained browser task",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/tasks",
+        "headers": {
+          "Authorization": "[redacted]",
+          "Content-Type": "application/json",
+          "Idempotency-Key": "[redacted]"
+        },
+        "body": {
+          "goal": "Read the page H1 and return its text exactly in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://httpbin.org/html"
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "output_schema": {
+            "type": "object",
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "heading"
+            ],
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_runtime_seconds": 60,
+            "max_cost_usd": 0.05
+          }
+        }
+      },
+      "response": {
+        "status": 202,
+        "statusText": "Accepted",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "d8e37331e1614f8d92febab576c32f1d"
+        },
+        "body": {
+          "id": "task_4b158feb2eb34163a506c028b844a369",
+          "object": "task",
+          "status": "queued",
+          "title": null,
+          "goal": "Read the page H1 and return its text exactly in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://httpbin.org/html"
+          },
+          "output_schema": {
+            "type": "object",
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_cost_usd": 0.05,
+            "max_runtime_seconds": 60
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "metadata": null,
+          "byok": false,
+          "result": null,
+          "verification": null,
+          "usage": null,
+          "error": null,
+          "trace_available": false,
+          "video_available": false,
+          "video_state": null,
+          "live_url": null,
+          "cancel_requested": false,
+          "created_at": "2026-12-01T12:16:03.503459+00:00",
+          "started_at": null,
+          "finished_at": null,
+          "files_expire_at": null,
+          "zero_data_retention": false,
+          "content_expires_at": null,
+          "content_deleted_at": null,
+          "webhook": null,
+          "script": null
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:14:12.487Z",
+        "elapsedMs": 767.95
+      },
+      "expected": "202 with a queued task object and task ID.",
+      "result": "passed"
+    },
+    {
+      "label": "Task lifecycle polling",
+      "expected": "The task reaches a terminal state within the configured maximum runtime plus polling overhead.",
+      "observedStatus": "completed",
+      "terminal": true,
+      "finalTask": {
+        "id": "task_4b158feb2eb34163a506c028b844a369",
+        "object": "task",
+        "status": "completed",
+        "title": "Extract H1 Heading Text",
+        "goal": "Read the page H1 and return its text exactly in the heading field.",
+        "environment": {
+          "type": "browser",
+          "start_url": "https://httpbin.org/html"
+        },
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "heading"
+          ],
+          "properties": {
+            "heading": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "limits": {
+          "max_cost_usd": 0.05,
+          "max_runtime_seconds": 60
+        },
+        "model": "moss-fast",
+        "effort": "low",
+        "metadata": null,
+        "byok": false,
+        "result": {
+          "output": {
+            "heading": "Herman Melville - Moby-Dick"
+          },
+          "output_text": "{\"heading\":\"Herman Melville - Moby-Dick\"}"
+        },
+        "verification": {
+          "method": "output_schema",
+          "passed": true
+        },
+        "usage": {
+          "cost": {
+            "model_usd": 0.004567,
+            "total_usd": 0.0049,
+            "browser_usd": 0.0003333333333333333,
+            "traffic_usd": null
+          },
+          "steps": 2,
+          "cost_usd": 0.004567,
+          "model_calls": 3,
+          "input_tokens": 11738,
+          "output_tokens": 422,
+          "browser_minutes": 0.23,
+          "browser_seconds": 14,
+          "browser_traffic_mb": null,
+          "cached_input_tokens": 4125
+        },
+        "error": null,
+        "trace_available": true,
+        "video_available": false,
+        "video_state": "pending",
+        "live_url": null,
+        "cancel_requested": false,
+        "created_at": "2026-12-01T12:16:03.503459+00:00",
+        "started_at": "2026-12-01T12:16:03.525379+00:00",
+        "finished_at": "2026-12-01T12:16:18.210411+00:00",
+        "files_expire_at": "2026-12-08T12:16:18.210411+00:00",
+        "zero_data_retention": false,
+        "content_expires_at": null,
+        "content_deleted_at": null,
+        "webhook": null,
+        "script": null
+      },
+      "polls": [
+        {
+          "label": "Poll task status (1)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "b291d11dc495402e8b870e644d9101d5"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.04,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:15.263Z",
+            "elapsedMs": 1241.53
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (2)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "bad350af81ef4893b2b7fd279f2e20d9"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.04,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:18.507Z",
+            "elapsedMs": 379.09
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (3)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "04879d65233a4742acd1073c9b48d5fe"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.04,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:20.892Z",
+            "elapsedMs": 451.71
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (4)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "cef2327cf26444cbb5719e82108c98b6"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.04,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:23.356Z",
+            "elapsedMs": 751.75
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (5)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "8dad88bd8e8e41819f6ce11f9da448bc"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "running",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": null,
+              "verification": null,
+              "usage": {
+                "cost": {
+                  "model_usd": 0,
+                  "total_usd": 0,
+                  "browser_usd": null,
+                  "traffic_usd": null
+                },
+                "steps": 0,
+                "cost_usd": 0,
+                "model_calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "browser_minutes": 0.04,
+                "browser_seconds": 3,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 0
+              },
+              "error": null,
+              "trace_available": false,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": null,
+              "files_expire_at": null,
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:26.113Z",
+            "elapsedMs": 358.38
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        },
+        {
+          "label": "Poll task status (6)",
+          "request": {
+            "method": "GET",
+            "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369",
+            "headers": {
+              "Authorization": "[redacted]"
+            },
+            "body": null
+          },
+          "response": {
+            "status": 200,
+            "statusText": "OK",
+            "headers": {
+              "content-type": "application/json",
+              "x-moss-request-id": "854acf4fcdff4caf9a6a89d8ba970676"
+            },
+            "body": {
+              "id": "task_4b158feb2eb34163a506c028b844a369",
+              "object": "task",
+              "status": "completed",
+              "title": "Extract H1 Heading Text",
+              "goal": "Read the page H1 and return its text exactly in the heading field.",
+              "environment": {
+                "type": "browser",
+                "start_url": "https://httpbin.org/html"
+              },
+              "output_schema": {
+                "type": "object",
+                "required": [
+                  "heading"
+                ],
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "limits": {
+                "max_cost_usd": 0.05,
+                "max_runtime_seconds": 60
+              },
+              "model": "moss-fast",
+              "effort": "low",
+              "metadata": null,
+              "byok": false,
+              "result": {
+                "output": {
+                  "heading": "Herman Melville - Moby-Dick"
+                },
+                "output_text": "{\"heading\":\"Herman Melville - Moby-Dick\"}"
+              },
+              "verification": {
+                "method": "output_schema",
+                "passed": true
+              },
+              "usage": {
+                "cost": {
+                  "model_usd": 0.004567,
+                  "total_usd": 0.0049,
+                  "browser_usd": 0.0003333333333333333,
+                  "traffic_usd": null
+                },
+                "steps": 2,
+                "cost_usd": 0.004567,
+                "model_calls": 3,
+                "input_tokens": 11738,
+                "output_tokens": 422,
+                "browser_minutes": 0.23,
+                "browser_seconds": 14,
+                "browser_traffic_mb": null,
+                "cached_input_tokens": 4125
+              },
+              "error": null,
+              "trace_available": true,
+              "video_available": false,
+              "video_state": "pending",
+              "live_url": null,
+              "cancel_requested": false,
+              "created_at": "2026-12-01T12:16:03.503459+00:00",
+              "started_at": "2026-12-01T12:16:03.525379+00:00",
+              "finished_at": "2026-12-01T12:16:18.210411+00:00",
+              "files_expire_at": "2026-12-08T12:16:18.210411+00:00",
+              "zero_data_retention": false,
+              "content_expires_at": null,
+              "content_deleted_at": null,
+              "webhook": null,
+              "script": null
+            }
+          },
+          "timing": {
+            "startedAt": "2026-12-01T12:14:28.483Z",
+            "elapsedMs": 437.42
+          },
+          "expected": "200 with current task status, result, and usage when available.",
+          "result": "passed"
+        }
+      ],
+      "result": "passed"
+    },
+    {
+      "label": "Task semantic result",
+      "expected": "heading exactly equals \"Herman Melville - Moby-Dick\" from the independently verified target page.",
+      "observed": "Herman Melville - Moby-Dick",
+      "result": "passed"
+    },
+    {
+      "label": "List terminal task files",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369/files",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "00c95b5f701b4e16a13326bf2c511d49"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "path": "screenshots/runner/00001-step-2.png",
+              "bytes": 158487
+            }
+          ]
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:14:28.921Z",
+        "elapsedMs": 1330.86
+      },
+      "expected": "200 with the task file listing after terminal state.",
+      "result": "passed"
+    },
+    {
+      "label": "Cancel after terminal state",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a369/cancel",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "dc600f7610414eeaa6e5ba2f4c6ad0a3"
+        },
+        "body": {
+          "id": "task_4b158feb2eb34163a506c028b844a369",
+          "object": "task",
+          "status": "completed",
+          "title": "Extract H1 Heading Text",
+          "goal": "Read the page H1 and return its text exactly in the heading field.",
+          "environment": {
+            "type": "browser",
+            "start_url": "https://httpbin.org/html"
+          },
+          "output_schema": {
+            "type": "object",
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "limits": {
+            "max_cost_usd": 0.05,
+            "max_runtime_seconds": 60
+          },
+          "model": "moss-fast",
+          "effort": "low",
+          "metadata": null,
+          "byok": false,
+          "result": {
+            "output": {
+              "heading": "Herman Melville - Moby-Dick"
+            },
+            "output_text": "{\"heading\":\"Herman Melville - Moby-Dick\"}"
+          },
+          "verification": {
+            "method": "output_schema",
+            "passed": true
+          },
+          "usage": {
+            "cost": {
+              "model_usd": 0.004567,
+              "total_usd": 0.0049,
+              "browser_usd": 0.0003333333333333333,
+              "traffic_usd": null
+            },
+            "steps": 2,
+            "cost_usd": 0.004567,
+            "model_calls": 3,
+            "input_tokens": 11738,
+            "output_tokens": 422,
+            "browser_minutes": 0.23,
+            "browser_seconds": 14,
+            "browser_traffic_mb": null,
+            "cached_input_tokens": 4125
+          },
+          "error": null,
+          "trace_available": true,
+          "video_available": false,
+          "video_state": "pending",
+          "live_url": null,
+          "cancel_requested": false,
+          "created_at": "2026-12-01T12:16:03.503459+00:00",
+          "started_at": "2026-12-01T12:16:03.525379+00:00",
+          "finished_at": "2026-12-01T12:16:18.210411+00:00",
+          "files_expire_at": "2026-12-08T12:16:18.210411+00:00",
+          "zero_data_retention": false,
+          "content_expires_at": null,
+          "content_deleted_at": null,
+          "webhook": null,
+          "script": null
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:14:30.252Z",
+        "elapsedMs": 1210.1
+      },
+      "expected": "The documented terminal task remains unchanged; no active task is cancelled by this test.",
+      "result": "passed"
+    },
+    {
+      "label": "Nonexistent-task negative case",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/tasks/task_4b158feb2eb34163a506c028b844a360",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "statusText": "Not Found",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "b501e51829ba407db7415bb0ace7eb22"
+        },
+        "body": {
+          "error": {
+            "message": "No task with this id in this project",
+            "type": "not_found_error",
+            "code": "not_found_error",
+            "request_id": "b501e51829ba407db7415bb0ace7eb22"
+          }
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T12:14:31.462Z",
+        "elapsedMs": 428.53
+      },
+      "expected": "404 not_found_error for a plausible but nonexistent task ID.",
+      "result": "passed"
+    }
+  ]
+}

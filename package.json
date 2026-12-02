@@ -1,15 +1,17 @@
 {
-  "name": "moss-work-sample",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "moss-inference-work-sample",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Evidence and reproducible checks for the Moss Inference work sample",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "portal:access": "node scripts/check-portal-access.mjs",
+    "inference:test": "node scripts/run-inference-tests.mjs",
+    "inference:premium-audit": "node scripts/run-premium-inference-audit.mjs",
+    "inference:long-context-audit": "node scripts/run-long-context-audit.mjs",
+    "tasks:test": "node scripts/run-tasks-tests.mjs",
+    "secrets:scan": "node scripts/scan-secrets.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "@moss-js/moss": "^1.26.0"
+  "engines": {
+    "node": ">=22"
   }
 }

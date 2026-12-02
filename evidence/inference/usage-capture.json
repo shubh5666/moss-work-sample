@@ -1,0 +1,234 @@
+{
+  "classification": "REAL TESTED",
+  "suite": "Moss Inference API — credit-conscious work-sample checks",
+  "documentation": {
+    "reviewed": [
+      "https://docs.moss.dev/docs/api-reference/v1/inference/models",
+      "https://docs.moss.dev/docs/api-reference/v1/inference/chat-completions",
+      "https://docs.moss.dev/docs/inference/pricing",
+      "https://docs.moss.dev/docs/inference/errors-and-limits"
+    ],
+    "baseUrl": "https://inference.moss.dev/v1"
+  },
+  "safeguards": {
+    "paidRequestLimit": 1,
+    "outputTokenCap": 16,
+    "responseCache": "off",
+    "projectSystemPrompt": "off",
+    "indexes": "not supplied (retrieval disabled)",
+    "mode": "usage-capture"
+  },
+  "tests": [
+    {
+      "label": "Authenticated model-list preflight",
+      "request": {
+        "method": "GET",
+        "url": "https://inference.moss.dev/v1/models",
+        "headers": {
+          "Authorization": "[redacted]"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "768b9d5b12754b17a44c13e7133fb77c"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "id": "moss/fastlane-1",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6-luna",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6.1-terra",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6.1-sol",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "openai/gpt-6-astra",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-haiku-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-sonnet-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-opus-5.5",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "anthropic/claude-fable-5.1",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-3.8-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-3.5-flash-lite",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "google/gemini-4-argon",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "z-ai/glm-5.3",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "moonshotai/kimi-k3",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "deepseek/deepseek-v4.1-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "qwen/qwen3.8-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "deepseek/deepseek-v4.1-flash-1017",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "z-ai/glm-5.3-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            },
+            {
+              "id": "minimax/minimax-m3.1-flash",
+              "object": "model",
+              "created": 0,
+              "owned_by": "moss"
+            }
+          ]
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T06:55:38.234Z",
+        "elapsedMs": 262.86
+      },
+      "expected": "200 with an OpenAI-compatible list of available models.",
+      "result": "passed"
+    },
+    {
+      "label": "Minimal paid chat completion",
+      "request": {
+        "method": "POST",
+        "url": "https://inference.moss.dev/v1/chat/completions",
+        "headers": {
+          "Authorization": "[redacted]",
+          "Content-Type": "application/json",
+          "X-Moss-Cache": "off",
+          "X-Moss-System-Prompt": "off"
+        },
+        "body": {
+          "model": "moss/fastlane-1",
+          "stream": false,
+          "max_tokens": 16,
+          "temperature": 0,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly: MOSS_OK"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "statusText": "OK",
+        "headers": {
+          "content-type": "application/json",
+          "x-moss-request-id": "6fa64e161e684ad88143e6ad5a2ce5e4"
+        },
+        "body": {
+          "id": "chatcmpl-87a0f8ad-3b8e-4a2b-9df4-9dc476cd4a28",
+          "object": "chat.completion",
+          "created": 1796108249,
+          "model": "moss/fastlane-1",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "MOSS_OK"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 93,
+            "completion_tokens": 4,
+            "total_tokens": 97,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          }
+        }
+      },
+      "timing": {
+        "startedAt": "2026-12-01T06:55:38.499Z",
+        "elapsedMs": 665.2
+      },
+      "expected": "200 with a non-streaming completion and usage metadata.",
+      "result": "passed"
+    }
+  ]
+}

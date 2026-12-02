@@ -1,3 +1,13 @@
-
+# Credentials and local configuration
 .env
+.env.*
+!.env.example
+
+# Runtime and editor output
 node_modules/
+__pycache__/
+.DS_Store
+*.log
+
+# Temporary captures; reviewed, sanitized evidence is kept under evidence/
+tmp/

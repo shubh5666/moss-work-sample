@@ -1,0 +1,27 @@
+{
+  "classification": "REAL TESTED",
+  "test": "Public portal entry access",
+  "request": {
+    "method": "HEAD",
+    "url": "https://portal.usemoss.dev/inference",
+    "authentication": "none",
+    "redirectMode": "manual"
+  },
+  "response": {
+    "status": 307,
+    "statusText": "Temporary Redirect",
+    "headers": {
+      "content-type": "text/plain",
+      "location": "/auth/login?next=%2Finference",
+      "server": "Vercel",
+      "x-vercel-id": "bom1::vbvxr-1796106990455-049f14373539",
+      "cache-control": "public, max-age=0, must-revalidate"
+    }
+  },
+  "timing": {
+    "startedAt": "2026-12-01T06:34:39.641Z",
+    "elapsedMs": 486.72
+  },
+  "result": "Portal requires authentication before the /inference route can be evaluated.",
+  "redaction": "Authorization, Cookie, Set-Cookie, and response body intentionally omitted."
+}
